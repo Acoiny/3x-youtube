@@ -5,6 +5,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const speedButtons = document.querySelectorAll(".speed-option");
     const currentSpeedDisplay = document.getElementById("currentSpeed");
 
+    speedInput.onwheel = event => {
+        const maxVal = Number(speedInput.max);
+        const minVal = Number(speedInput.min);
+        const oldVal = Number(speedInput.value);
+
+        let newVal = oldVal;
+
+        if (event.deltaY < 0) {
+            newVal += Number(speedInput.step);
+        } else if (event.deltaY > 0) {
+            newVal -= Number(speedInput.step);
+        }
+
+        newVal = Math.round((newVal + Number.EPSILON) * 100) / 100;
+        newVal = Math.max(minVal, Math.min(newVal, maxVal));
+
+        speedInput.value = newVal;
+    };
+
     //trim extra decimal place when displaying current speed
     function updateCurrentSpeed(speed) {
         currentSpeedDisplay.textContent = `${parseFloat(speed)}x`;
